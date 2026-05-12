@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: var(--color-indigo-600);
+  --color-primary-hover: var(--color-indigo-700);
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+}
+
+.high-contrast-btn {
+  @apply bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg shadow-sm active:scale-98 transition-all hover:bg-indigo-700 text-lg;
+}
+
+.high-contrast-card {
+  @apply bg-white border border-slate-200 rounded-2xl p-6 shadow-sm;
+}
+
+.minimal-input {
+  @apply w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all;
+}

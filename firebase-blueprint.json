@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Worker": {
+      "title": "Worker",
+      "description": "A domestic worker listing their services and availability.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "skill": { "type": "string" },
+        "dailyRate": { "type": "number" },
+        "phoneNumber": { "type": "string" },
+        "isAvailable": { "type": "boolean" },
+        "area": { "type": "string" },
+        "likes": { "type": "number" },
+        "profilePhoto": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "skill", "dailyRate", "phoneNumber", "isAvailable"]
+    },
+    "Employer": {
+      "title": "Employer",
+      "description": "An employer looking for services.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "area": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phoneNumber", "area"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A job booking transaction.",
+      "type": "object",
+      "properties": {
+        "workerId": { "type": "string" },
+        "employerId": { "type": "string" },
+        "employerName": { "type": "string" },
+        "employerArea": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "active", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workerId", "employerId", "employerName", "employerArea", "status"]
+    }
+  },
+  "firestore": {
+    "/workers/{workerId}": {
+      "schema": "Worker",
+      "description": "Collection of all registered workers."
+    },
+    "/employers/{employerId}": {
+      "schema": "Employer",
+      "description": "Collection of all registered employers."
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Collection of all job bookings."
+    }
+  }
+}

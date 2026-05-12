@@ -1,0 +1,6 @@
+{
+  "name": "Mane-Kelsa",
+  "description": "A hyper-local work directory for domestic workers and residents. Localized in Kannada with real-time availability and one-tap calling.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["realtime_data", "localization_kannada"]
+}
